@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Faro C13 — Licorería & Bar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./estyle.css">
+</head>
+<body>
+
+<!-- CURSOR PERSONALIZADO -->
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<!-- PARTÍCULAS DE FONDO -->
+<canvas id="particles"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+    <div class="nav-brand">
+        <span class="brand-faro">EL FARO</span>
+        <span class="brand-c13">C13</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#carta">Carta</a></li>
+        <li><a href="#cocteles">Cócteles</a></li>
+        <li><a href="#reservas">Reservas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#reservas" class="nav-btn">Reservar mesa</a>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <ul>
+        <li><a href="#inicio" onclick="closeMobile()">Inicio</a></li>
+        <li><a href="#carta" onclick="closeMobile()">Carta</a></li>
+        <li><a href="#cocteles" onclick="closeMobile()">Cócteles</a></li>
+        <li><a href="#reservas" onclick="closeMobile()">Reservas</a></li>
+        <li><a href="#contacto" onclick="closeMobile()">Contacto</a></li>
+    </ul>
+</div>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+    <div class="hero-scene">
+        <div class="lighthouse">
+            <div class="lh-top">
+                <div class="lh-light"></div>
+                <div class="lh-beam"></div>
+            </div>
+            <div class="lh-body">
+                <div class="lh-stripe"></div>
+                <div class="lh-stripe"></div>
+                <div class="lh-stripe"></div>
+            </div>
+            <div class="lh-base"></div>
+        </div>
+        <div class="hero-fog"></div>
+    </div>
+    <div class="hero-content">
+        <p class="hero-pre">Bienvenido a</p>
+        <h1 class="hero-title">
+            <span class="title-line">EL</span>
+            <span class="title-line accent-gold">FARO</span>
+            <span class="title-line title-c13">C<span class="num13">13</span></span>
+        </h1>
+        <p class="hero-desc">Licorería · Bar · Cócteles<br>Donde la noche cobra vida</p>
+        <div class="hero-ctas">
+            <a href="#carta" class="cta-primary">Ver Carta</a>
+            <a href="#reservas" class="cta-outline">Reservar</a>
+        </div>
+        <div class="hero-badges">
+            <div class="badge">🥃 Licores Premium</div>
+            <div class="badge">🍹 Cócteles Artesanales</div>
+            <div class="badge">🎂 Eventos & Cumpleaños</div>
+        </div>
+    </div>
+    <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- CARTA -->
+<section id="carta" class="carta-section">
+    <div class="section-title-wrap">
+        <div class="section-line"></div>
+        <h2 class="section-title">Nuestra <span class="gold">Carta</span></h2>
+        <div class="section-line"></div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filtros">
+        <button class="filtro active" data-cat="all">Todo</button>
+        <button class="filtro" data-cat="aguardiente">Aguardiente</button>
+        <button class="filtro" data-cat="ron">Ron</button>
+        <button class="filtro" data-cat="tequila">Tequila</button>
+        <button class="filtro" data-cat="cerveza">Cerveza</button>
+        <button class="filtro" data-cat="gaseosa">Gaseosas</button>
+        <button class="filtro" data-cat="energizante">Energizantes</button>
+    </div>
+
+    <div class="carta-grid" id="cartaGrid">
+
+        <!-- AGUARDIENTE -->
+        <div class="product-card" data-cat="aguardiente">
+            <div class="card-3d">
+                <div class="card-front">
+                    <div class="card-glow aguardiente-glow"></div>
+                    <div class="product-icon">🥃</div>
+                    <h3>Aguardiente</h3>
+                    <p class="product-sub">Media botella</p>
+                    <span class="product-tag">Antioqueño</span>
+                </div>
+            </div>
+            <div class="card-price-bar">
+                <span class="price-label">Media</span>
+                <span class="price-val">$60.000</span>
+            </div>
+        </div>
+
+        <div class="product-card" data-cat="aguardiente">
+            <div class="card-3d">
+                <div class="card-front">
+                    <div class="card-glow aguardiente-glow"></div>
+                    <div class="product-icon">🥃</div>
+                    <h3>Aguardiente</h3>
+                    <p class="product-sub">Litro</p>
+                    <span class="product-tag">Antioqueño</span>
+                </div>
+            </div>
+            <div class="card-price-bar">
+                <span class="price-label">Litro</span>
+                <span class="price-val">$130.000</span>
+            </div>
+        </div>
+
+        <!-- RON -->
+        <div class="product-card" data-cat="ron">
+            <div class="card-3d">
+                <div class="card-front">
+                    <div class="card-glow ron-glow"></div>
+                    <div class="product-icon">🍶</div>
+                    <h3>Ron Caldas</h3>
+                    <p class="product-sub">Media botella</p>
+                    <span class="product-tag ron-tag">Ron</span>
+                </div>
+            </div>
+            <div class="card-price-bar">
+                <span class="price-label">Media</span>
+                <span class="price-val">$60.000</span>
+            </div>
+        </div>
+
+        <div class="product-card" data-cat="ron">
+            <div class="card-3d">
+                <div class="card-front">
+                    <div class="card-glow ron-glow"></div>
+                    <div class="product-icon">🍶</div>
+                    <h3>Ron Caldas</h3>
+                    <p class="product-sub">Litro</p>
+                    <span class="product-tag ron-tag">Ron</span>
+                </div>
+            </div>
+            <div class="card-price-bar">
+                <span class="price-label">Litro</span>
+                <span class="price-val">$140.000</span>
+            </div>
+        </div>
+
+        <!-- TEQUILA -->
+        <div class="product-card featured-card" data-cat="tequila">
+            <div class="card-3d">
+                <div class="card-front">
+                    <div class="card-glow tequila-glow"></div>
+                    <div class="product-icon">🌵</div>
+                    <h3>Don Julio 70</h3>
+                    <p class="product-sub">Cristalino Añejo</p>
+                    <span class="product-tag tequila-tag">Premium</span>
+                </div>
+            </div>
+            <div class="card-price-bar">
+                <span class="price-label">Botella</span>
+                <span class="price-val">$500.000</span>
+            </div>
+        </div>
+
+        <!-- CERVEZAS -->
+        <div class="product-card" data-cat="cerveza">
+            <div class="card-3d">
+                <div class="card-front">
+                    <div class="card-glow cerveza-glow"></div>
+                    <div class="product-icon">🍺</div>
+                    <h3>Águila</h3>
+                    <p class="product-sub">330 ml · Botella</p>
+                    <span class="product-tag cerveza-tag">Cerveza</span>
+                </div>
+            </div>
+            <div class="card-price-bar">
+                <span class="price-label">Unidad</span>
+                <span class="price-val">$10.000</span>
+            </div>
+        </div>
+
+        <div class="product-card" data-cat="cerveza">
+            <div class="card-3d">
+                <div class="card-front">
+                    <div class="card-glow cerveza-glow"></div>
+                    <div class="product-icon">🍺</div>
+                    <h3>Pilsen</h3>
+                    <p class="product-sub">330 ml · Botella</p>
+                    <span class="product-tag cerveza-tag">Cerveza</span>
+                </div>
+            </div>
+            <div class="card-price-bar">
+                <span class="price-label">Unidad</span>
+                <span class="price-val">$10.000</span>
+            </div>
+        </div>
+
+        <!-- GASEOSAS -->
+        <div class="product-card" data-cat="gaseosa">
+            <div class="card-3d">
+                <div class="card-front">
+                    <div class="card-glow gaseosa-glow"></div>
+                    <div class="product-icon">🥤</div>
+                    <h3>Gaseosas</h3>
+                    <p class="product-sub">Coca-Cola · Sprite · Manzana</p>
+                    <span class="product-tag gaseosa-tag">Mixer</span>
+                </div>
+            </div>
+            <div class="card-price-bar">
+                <span class="price-label">Unidad</span>
+                <span class="price-val">$5.000</span>
+            </div>
+        </div>
+
+        <!-- ENERGIZANTES -->
+        <div class="product-card" data-cat="energizante">
+            <div class="card-3d">
+                <div class="card-front">
+                    <div class="card-glow energy-glow"></div>
+                    <div class="product-icon">⚡</div>
+                    <h3>Red Bull</h3>
+                    <p class="product-sub">250 ml · Original</p>
+                    <span class="product-tag energy-tag">Energizante</span>
+                </div>
+            </div>
+            <div class="card-price-bar">
+                <span class="price-label">Lata</span>
+                <span class="price-val">$8.000</span>
+            </div>
+        </div>
+
+        <div class="product-card" data-cat="energizante">
+            <div class="card-3d">
+                <div class="card-front">
+                    <div class="card-glow energy-glow"></div>
+                    <div class="product-icon">⚡</div>
+                    <h3>Red Bull</h3>
+                    <p class="product-sub">473 ml · Grande</p>
+                    <span class="product-tag energy-tag">Energizante</span>
+                </div>
+            </div>
+            <div class="card-price-bar">
+                <span class="price-label">Lata</span>
+                <span class="price-val">$12.000</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CÓCTELES -->
+<section id="cocteles" class="cocteles-section">
+    <div class="section-title-wrap">
+        <div class="section-line"></div>
+        <h2 class="section-title">Nuestros <span class="gold">Cócteles</span></h2>
+        <div class="section-line"></div>
+    </div>
+    <p class="section-sub">Preparados al momento, con los mejores ingredientes</p>
+
+    <div class="cocteles-grid">
+
+        <div class="coctel-card">
+            <div class="coctel-visual margarita-bg">
+                <div class="coctel-3d-glass">
+                    <div class="glass-rim"></div>
+                    <div class="glass-body" style="background: linear-gradient(180deg,#f0c040,#e8a020)"></div>
+                    <div class="glass-shine"></div>
+                </div>
+            </div>
+            <div class="coctel-info">
+                <h3>Margarita</h3>
+                <p>Tequila · Cointreau · Limón · Sal</p>
+                <div class="coctel-footer">
+                    <span class="coctel-price">$29.000</span>
+                    <div class="intensity">
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="coctel-card">
+            <div class="coctel-visual mojito-bg">
+                <div class="coctel-3d-glass">
+                    <div class="glass-rim"></div>
+                    <div class="glass-body" style="background: linear-gradient(180deg,#4caf6f,#2d8a4e)"></div>
+                    <div class="glass-shine"></div>
+                </div>
+            </div>
+            <div class="coctel-info">
+                <h3>Mojito</h3>
+                <p>Ron · Menta · Limón · Azúcar · Soda</p>
+                <div class="coctel-footer">
+                    <span class="coctel-price">$28.000</span>
+                    <div class="intensity">
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="coctel-card">
+            <div class="coctel-visual tequila-bg">
+                <div class="coctel-3d-glass">
+                    <div class="glass-rim"></div>
+                    <div class="glass-body" style="background: linear-gradient(180deg,#ff7043,#e64a19)"></div>
+                    <div class="glass-shine"></div>
+                </div>
+            </div>
+            <div class="coctel-info">
+                <h3>Tequila Sunrise</h3>
+                <p>Tequila · Jugo naranja · Granadina</p>
+                <div class="coctel-footer">
+                    <span class="coctel-price">$25.000</span>
+                    <div class="intensity">
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="coctel-card">
+            <div class="coctel-visual rum-bg">
+                <div class="coctel-3d-glass">
+                    <div class="glass-rim"></div>
+                    <div class="glass-body" style="background: linear-gradient(180deg,#29b6f6,#0277bd)"></div>
+                    <div class="glass-shine"></div>
+                </div>
+            </div>
+            <div class="coctel-info">
+                <h3>Cuba Libre</h3>
+                <p>Ron Caldas · Coca-Cola · Limón</p>
+                <div class="coctel-footer">
+                    <span class="coctel-price">$18.000</span>
+                    <div class="intensity">
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="coctel-card">
+            <div class="coctel-visual energy-bg">
+                <div class="coctel-3d-glass">
+                    <div class="glass-rim"></div>
+                    <div class="glass-body" style="background: linear-gradient(180deg,#d4e157,#9e9d24)"></div>
+                    <div class="glass-shine"></div>
+                </div>
+            </div>
+            <div class="coctel-info">
+                <h3>Faro Bomb</h3>
+                <p>Aguardiente · Red Bull · Limón</p>
+                <div class="coctel-footer">
+                    <span class="coctel-price">$22.000</span>
+                    <div class="intensity">
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="coctel-card">
+            <div class="coctel-visual pink-bg">
+                <div class="coctel-3d-glass">
+                    <div class="glass-rim"></div>
+                    <div class="glass-body" style="background: linear-gradient(180deg,#f48fb1,#c2185b)"></div>
+                    <div class="glass-shine"></div>
+                </div>
+            </div>
+            <div class="coctel-info">
+                <h3>Cosmo Faro</h3>
+                <p>Vodka · Cranberry · Cointreau · Limón</p>
+                <div class="coctel-footer">
+                    <span class="coctel-price">$19.000</span>
+                    <div class="intensity">
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- RESERVAS -->
+<section id="reservas" class="reservas-section">
+    <div class="reservas-inner">
+        <div class="reservas-left">
+            <span class="section-tag-inline">¿Celebras algo?</span>
+            <h2>Haz tu <span class="gold">Reserva</span></h2>
+            <p>Cumpleaños, despedidas, reuniones o simplemente una noche especial. Tenemos el espacio perfecto para ti.</p>
+            <div class="perks">
+                <div class="perk">🎂 <span>Decoración de cumpleaños incluida</span></div>
+                <div class="perk">🥂 <span>Botella de regalo para el festejado</span></div>
+                <div class="perk">🎵 <span>Música personalizada</span></div>
+                <div class="perk">👥 <span>Grupos desde 5 personas</span></div>
+            </div>
+        </div>
+        <form class="reserva-form" id="reservaForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <input type="text" id="rNombre" placeholder="Tu nombre" required>
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp</label>
+                    <input type="tel" id="rTel" placeholder="+57 300 000 0000" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Fecha</label>
+                    <input type="date" id="rFecha" required>
+                </div>
+                <div class="form-group">
+                    <label>Hora</label>
+                    <input type="time" id="rHora" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Número de personas</label>
+                    <input type="number" id="rPersonas" placeholder="¿Cuántos son?" min="1" max="50" required>
+                </div>
+                <div class="form-group">
+                    <label>Tipo de evento</label>
+                    <select id="rTipo">
+                        <option value="">Selecciona...</option>
+                        <option value="cumpleanos">🎂 Cumpleaños</option>
+                        <option value="despedida">🥳 Despedida</option>
+                        <option value="reunion">👥 Reunión</option>
+                        <option value="empresarial">💼 Empresarial</option>
+                        <option value="otro">✨ Otro</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group full">
+                <label>Mensaje adicional</label>
+                <textarea id="rMensaje" rows="3" placeholder="¿Algo especial que necesites? Dínos..."></textarea>
+            </div>
+            <button type="submit" class="reserva-btn">
+                <span class="btn-text">Confirmar Reserva</span>
+                <span class="btn-icon">🎉</span>
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto-section">
+    <div class="section-title-wrap">
+        <div class="section-line"></div>
+        <h2 class="section-title">Encuén<span class="gold">tranos</span></h2>
+        <div class="section-line"></div>
+    </div>
+    <div class="contacto-grid">
+        <div class="contacto-card">
+            <div class="contacto-icon">📍</div>
+            <h3>Ubicación</h3>
+            <p>Carrera 13 # XX-XX<br>Medellín, Colombia</p>
+        </div>
+        <div class="contacto-card">
+            <div class="contacto-icon">🕐</div>
+            <h3>Horario</h3>
+            <p>Lunes a Jueves: 4pm – 12am<br>Viernes a Domingo: 3pm – 2am</p>
+        </div>
+        <div class="contacto-card">
+            <div class="contacto-icon">📱</div>
+            <h3>WhatsApp</h3>
+            <p>+57 300 000 0000<br>Respuesta inmediata</p>
+        </div>
+        <div class="contacto-card">
+            <div class="contacto-icon">📸</div>
+            <h3>Redes</h3>
+            <p>@elfaroc13<br>Instagram · TikTok</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-top">
+        <div class="footer-brand">
+            <div class="footer-logo">EL FARO <span>C13</span></div>
+            <p>Licorería · Bar · Cócteles<br>Donde la noche cobra vida</p>
+        </div>
+        <div class="footer-links">
+            <a href="#carta">Carta</a>
+            <a href="#cocteles">Cócteles</a>
+            <a href="#reservas">Reservas</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 El Faro C13 · Hecho con 🥃 en Medellín</p>
+        <p class="footer-legal">Venta de licores solo a mayores de 18 años</p>
+    </div>
+</footer>
+
+<!-- MODAL CONFIRMACIÓN -->
+<div class="modal" id="modalConfirm">
+    <div class="modal-box">
+        <div class="modal-icon">🎉</div>
+        <h3>¡Reserva Recibida!</h3>
+        <p id="modalText">Nos pondremos en contacto contigo pronto para confirmar todos los detalles.</p>
+        <button onclick="closeModal()" class="modal-close">Perfecto</button>
+    </div>
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>
